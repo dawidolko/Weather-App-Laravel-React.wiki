@@ -1,88 +1,40 @@
-# Weather App Laravel React
+# Weather App
 
-[![Build](https://img.shields.io/github/actions/workflow/status/dawidolko/Weather-App-Laravel-React/Build.yml?label=build&logo=github)](https://github.com/dawidolko/Weather-App-Laravel-React/actions)
-[![License](https://img.shields.io/github/license/dawidolko/Weather-App-Laravel-React)](https://github.com/dawidolko/Weather-App-Laravel-React/blob/main/LICENSE)
-[![Stars](https://img.shields.io/github/stars/dawidolko/Weather-App-Laravel-React?style=social)](https://github.com/dawidolko/Weather-App-Laravel-React/stargazers)
+Weather App is a Laravel JSON API with a React front end. It looks up current weather and a five-day forecast from OpenWeatherMap, and stores every reading it fetches in MySQL. A signed-in user keeps a list of tracked cities and can see each city's stored readings as a chart.
 
-## Overview
+The two halves run separately: Laravel with Sanctum token authentication in `backend/`, React with Vite in `frontend/`. The OpenWeatherMap key stays on the server; the browser only talks to Laravel.
 
-A modern weather forecast application combining Laravel backend with React frontend, providing real-time weather data, forecasts, and location-based climate information. This full-stack application integrates weather APIs to deliver accurate meteorological data with an intuitive user interface and interactive visualizations.
+There is no hosted demo; the app runs locally (see [[Getting Started|Getting-Started]]).
 
-### Key Features
+## Features
 
-- 🌤️ **Current Weather** - Real-time temperature and conditions
-- 📅 **Forecast** - Multi-day weather predictions
-- 📍 **Location Search** - Find weather by city or coordinates
-- 📊 **Weather Charts** - Visual temperature and precipitation data
-- 🌍 **Multiple Locations** - Save favorite cities
-- 🔔 **Weather Alerts** - Severe weather notifications
-- 📱 **Responsive Design** - Mobile-optimized interface
-- 🎨 **Dynamic UI** - Weather-based theme changes
+- City search by name (`/api/weather?q=`) with current conditions, stored on each lookup
+- Five-day forecast by coordinates (`/api/weather/forecast`)
+- Registration, login and logout with Sanctum tokens
+- Tracked cities per account (add, remove, list) and a refresh endpoint for all of them
+- Reading history per city, drawn with Recharts
+- Site pages: home, about, blog, FAQ, settings, "my cities"
+- Forms with Formik and Yup; animations with Framer Motion and react-scrollama
+- Screenshots and Lighthouse results in [`docs/Screenshots`](https://github.com/dawidolko/Weather-App-Laravel-React/tree/main/docs/Screenshots)
+- An accessibility panel on every page (text size, contrast, font, motion)
 
-## Technology Stack
+## Tech stack
 
-- **Laravel** - Backend PHP framework
-- **React** - Frontend JavaScript library
-- **MySQL** - Database management
-- **Axios** - HTTP client
-- **Weather API** - External weather data service
-- **Chart.js** - Data visualization
-- **Tailwind CSS** - Utility-first styling
+| Part | Technology |
+| --- | --- |
+| Backend | PHP ^8.2, Laravel ^12.0 (lockfile: 12.x), laravel/sanctum ^4.0 |
+| Weather data | OpenWeatherMap API 2.5 (`/weather`, `/forecast`, metric units) |
+| Database | MySQL (`weather_app`) |
+| Frontend | React 18, react-router-dom 7, Vite 6, Sass, Axios, Recharts, Formik, Yup, Framer Motion |
+| Lint | ESLint 8 with React plugins |
+| Local stack | Docker Compose (MySQL 8.0, backend, frontend, phpMyAdmin) |
 
-## Project Structure
+## Pages
 
-```
-Weather-App-Laravel-React/
-├── app/
-│   ├── Http/
-│   ├── Models/
-│   └── Services/
-├── resources/
-│   ├── js/
-│   │   ├── components/
-│   │   └── pages/
-│   └── views/
-├── database/
-├── routes/
-└── README.md
-```
+- [[Getting Started|Getting-Started]]
+- [[Architecture]]
+- [[Deployment]]
+- [[FAQ]]
+- [[Support]]
 
-## Quick Start
-
-```bash
-# Clone repository
-git clone https://github.com/dawidolko/Weather-App-Laravel-React.git
-
-# Navigate to project
-cd Weather-App-Laravel-React
-
-# Install PHP dependencies
-composer install
-
-# Install JavaScript dependencies
-npm install
-
-# Copy environment file
-cp .env.example .env
-
-# Generate application key
-php artisan key:generate
-
-# Run migrations
-php artisan migrate
-
-# Compile assets
-npm run dev
-
-# Start development server
-php artisan serve
-```
-
-## Author
-
-**Dawid Olko**
-- GitHub: https://github.com/dawidolko
-
-## License
-
-This project is licensed under the MIT License - see the LICENSE file for details.
+License: MIT, see [LICENSE](https://github.com/dawidolko/Weather-App-Laravel-React/blob/main/LICENSE).
