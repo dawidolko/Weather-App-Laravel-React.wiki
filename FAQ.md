@@ -14,7 +14,7 @@ Not without code changes. The React code calls `http://127.0.0.1:8000/api/...` d
 
 ### Is the token stored in a cookie?
 
-No. The README says cookie, but the code stores the token and user in `localStorage` (`AuthContext.jsx`, `Login.jsx`, `Register.jsx`).
+No. The code stores the token and user in `localStorage` (`AuthContext.jsx`, `Login.jsx`, `Register.jsx`).
 
 ### Does the history fill up by itself?
 
@@ -30,7 +30,7 @@ The backend entrypoint runs `php artisan migrate:fresh --seed --force` on every 
 
 ### Which versions are used?
 
-`composer.json` requires Laravel ^12.0 (README says 11). `frontend/package.json` has Vite ^6.0.0 (README says 5).
+`composer.json` requires Laravel ^12.0. `frontend/package.json` has Vite ^6.0.0.
 
 ### The frontend start script wiped my lockfile.
 
