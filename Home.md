@@ -1,5 +1,7 @@
 # Weather App
 
+![Weather App: a picture of the project above a band with its logo, its name and dawidolko.pl](https://raw.githubusercontent.com/wiki/dawidolko/Weather-App-Laravel-React/images/banner.jpg)
+
 Weather App is a Laravel JSON API with a React front end. It looks up current weather and a five-day forecast from OpenWeatherMap, and stores every reading it fetches in MySQL. A signed-in user keeps a list of tracked cities and can see each city's stored readings as a chart.
 
 The two halves run separately: Laravel with Sanctum token authentication in `backend/`, React with Vite in `frontend/`. The OpenWeatherMap key stays on the server; the browser only talks to Laravel.
@@ -17,6 +19,10 @@ There is no hosted demo; the app runs locally (see [[Getting Started|Getting-Sta
 - Forms with Formik and Yup; animations with Framer Motion and react-scrollama
 - Screenshots and Lighthouse results in [`docs/Screenshots`](https://github.com/dawidolko/Weather-App-Laravel-React/tree/main/docs/Screenshots)
 - An accessibility panel on every page (text size, contrast, font, motion)
+
+![Current conditions for a selected city](https://raw.githubusercontent.com/dawidolko/Weather-App-Laravel-React/main/docs/Screenshots/home2.png)
+
+![A chart of stored readings for one city](https://raw.githubusercontent.com/dawidolko/Weather-App-Laravel-React/main/docs/Screenshots/home4.png)
 
 ## Tech stack
 

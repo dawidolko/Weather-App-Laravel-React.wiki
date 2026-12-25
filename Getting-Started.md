@@ -44,6 +44,8 @@ npm run dev                # http://localhost:5173
 
 `frontend/start.sh` deletes `node_modules` and `package-lock.json`, clears the npm cache, reinstalls several packages, builds and runs `npm start`.
 
+![The Weather App home page](https://raw.githubusercontent.com/dawidolko/Weather-App-Laravel-React/main/docs/Screenshots/home1.png)
+
 ## Docker
 
 ```bash
