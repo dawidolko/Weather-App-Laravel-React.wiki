@@ -1,24 +1,28 @@
 # FAQ
 
-### Weather search returns an error.
+### Do I need an API key?
 
-The backend needs `OPENWEATHER_API_KEY` in `backend/.env`. The Docker compose file also sets `OPENWEATHER_API_KEY` for the backend container; replace it with your own key.
+No. Without a key the weather comes from Open-Meteo, which is free for non-commercial use. With `OPENWEATHER_API_KEY` in `backend/.env` it comes from OpenWeatherMap.
 
-### The key is set but the backend still sends none.
+### The key is set but the weather still comes from Open-Meteo.
 
-The controllers read the key with `env('OPENWEATHER_API_KEY')`, not through `config()`. After `php artisan config:cache`, `env()` returns null outside config files. Run `php artisan config:clear` or do not cache the config.
+The key is read in `config/services.php`. After `php artisan config:cache` a change of `.env` is not seen until you run `php artisan config:clear`.
 
 ### Can I run the backend on another host or port?
 
-Not without code changes. The React code calls `http://127.0.0.1:8000/api/...` directly in `src/Context/AuthContext.jsx`, `src/components/Product/` and `src/pages/Auth/`. `VITE_API_URL` is set in Docker but the code does not read it. `vite.config.js` also proxies `/api` to `http://127.0.0.1:8000`.
+Yes. In development set `API_TARGET` for Vite, which passes `/api` on to `http://127.0.0.1:8000` by default. For a build set `VITE_API_URL` to the address of the API.
 
 ### Is the token stored in a cookie?
 
-No. The code stores the token and user in `localStorage` (`AuthContext.jsx`, `Login.jsx`, `Register.jsx`).
+No. `AuthContext.jsx` keeps the token in `localStorage`.
 
 ### Does the history fill up by itself?
 
-No. Readings are stored only when a city is searched, added, or when a signed-in user calls `GET /api/user/update-weather`. There is no scheduler in the repository; run that endpoint on a schedule yourself if you want a regular archive.
+A saved city has its last two days at once. Later readings are stored when the city is opened or refreshed, or when a signed-in user calls `GET /api/user/update-weather`, which takes the three oldest at a time. There is no scheduler in the repository; run that endpoint on a schedule yourself if you want a regular archive.
+
+### The page says that the weather is old.
+
+The weather service did not answer or the daily budget is used up. The last answer of twelve hours is shown then, with its time.
 
 ### My Docker data disappeared after a restart.
 

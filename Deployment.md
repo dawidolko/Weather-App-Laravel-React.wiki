@@ -1,6 +1,12 @@
 # Deployment
 
-There is no CI workflow or hosting config in the repository (`.github/` holds only issue templates and `FUNDING.yml`). The app runs locally only.
+## The public demo
+
+[weather.dawidolko.pl](https://weather.dawidolko.pl) runs from the folder [`deploy/`](https://github.com/dawidolko/Weather-App-Laravel-React/tree/main/deploy): one container of at most 160 MB with nginx, PHP-FPM and one SQLite file. The file is emptied at every start and every night at 02:00 UTC, so there is nothing to back up. The counters of the budgets live in a second file that the reset leaves alone. `release.sh` builds a commit, starts it, checks two pages and goes back when they do not answer. The steps are in [`deploy/README.md`](https://github.com/dawidolko/Weather-App-Laravel-React/blob/main/deploy/README.md).
+
+One button makes a guest with three cities. Registration, signing in with an address and the account settings are off there. The weather comes from Open-Meteo.
+
+There is no CI workflow in the repository.
 
 ## Local Docker stack
 
@@ -21,7 +27,11 @@ Backend [`.env.example`](https://github.com/dawidolko/Weather-App-Laravel-React/
 
 | Name | Purpose |
 | --- | --- |
-| `OPENWEATHER_API_KEY` | OpenWeatherMap key, read with `env()` in `WeatherController` and `UserCityController` |
+| `OPENWEATHER_API_KEY` | Optional OpenWeatherMap key, read in `config/services.php` |
+| `WEATHER_PROVIDER` | `open-meteo` or `openweather`; without it the key decides |
+| `WEATHER_DAILY_LIMIT`, `PLACES_DAILY_LIMIT` | Daily budgets, 8000 and 1500 |
+| `WEATHER_ADDRESS_LIMIT`, `PLACES_ADDRESS_LIMIT` | What one address may use, 800 and 150 |
+| `DEMO_MODE`, `DEMO_INDEX` | The public demo |
 | `APP_NAME`, `APP_ENV`, `APP_KEY`, `APP_DEBUG`, `APP_URL`, `APP_TIMEZONE` | Application basics |
 | `APP_LOCALE`, `APP_FALLBACK_LOCALE`, `APP_FAKER_LOCALE` | Locale |
 | `APP_MAINTENANCE_DRIVER`, `APP_MAINTENANCE_STORE`, `BCRYPT_ROUNDS` | Maintenance mode, hashing cost |

@@ -5,7 +5,7 @@
 - PHP 8.2 or newer (`"php": "^8.2"`) with Composer
 - Node.js with npm (the README says 18 or newer)
 - MySQL 8 or MariaDB
-- An OpenWeatherMap API key
+- Optional: an OpenWeatherMap API key. Without one the weather comes from Open-Meteo
 
 ## Backend
 
@@ -17,7 +17,7 @@ cp .env.example .env
 php artisan key:generate
 ```
 
-In `.env` set the `DB_*` values (database `weather_app`) and `OPENWEATHER_API_KEY`. Then:
+In `.env` set the `DB_*` values (database `weather_app`), and `OPENWEATHER_API_KEY` if you have a key. Then:
 
 ```bash
 php artisan migrate --seed
@@ -36,15 +36,16 @@ npm run dev                # http://localhost:5173
 
 | Command | Script |
 | --- | --- |
-| `npm run dev` | `cross-env SASS_SUPPRESS_LEGACY_WARNING=1 vite` |
+| `npm run dev` | `vite` |
 | `npm start` | `vite dev` |
+| `npm test` | `node --test tests/*.test.js` |
 | `npm run build` | `vite build` |
 | `npm run preview` | `vite preview` |
 | `npm run lint` | `eslint . --ext js,jsx --report-unused-disable-directives --max-warnings 0` |
 
 `frontend/start.sh` deletes `node_modules` and `package-lock.json`, clears the npm cache, reinstalls several packages, builds and runs `npm start`.
 
-![The Weather App home page](https://raw.githubusercontent.com/dawidolko/Weather-App-Laravel-React/main/docs/Screenshots/home1.png)
+![The weather of a city on a phone](https://raw.githubusercontent.com/dawidolko/Weather-App-Laravel-React/main/docs/img/phone.webp)
 
 ## Docker
 
@@ -62,4 +63,4 @@ cd backend
 php artisan test
 ```
 
-Only the default Laravel example tests are present.
+The tests cover the weather, the accounts, the limits and the demo. `npm test` in `frontend/` checks the units, clocks and sentences.
